@@ -42,7 +42,7 @@
     $('[data-show-price]').forEach(show);
     $('[data-buy]').forEach(function (a) { a.href = checkout; a.rel = 'noopener'; show(a); });
   } else if (hasEmail) {
-    var mail = 'mailto:' + email + '?subject=' + encodeURIComponent('CPAN Practice Question Bank');
+    var mail = 'mailto:' + email + '?subject=' + encodeURIComponent('PACU Reviews CPAN review');
     $('[data-buy]').forEach(function (a) { a.href = mail; show(a); });
   }
   if (hasEmail) {
