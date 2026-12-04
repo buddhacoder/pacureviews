@@ -352,18 +352,23 @@ section{position:relative}
 }
 .prose p.lede{font-size:clamp(1.12rem,1.5vw,1.3rem);color:var(--ink)}
 
-/* why this bank */
+/* how it works */
 .why{background:var(--mint);border-top:1px solid var(--mint-line);border-bottom:1px solid var(--mint-line)}
-.why-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:clamp(40px,6vw,96px);align-items:start}
-.why-head h2{margin-bottom:22px}
+.why-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(40px,6vw,96px);align-items:start}
+.why-head{position:relative;}
+.why-head h2{margin-bottom:24px}
 .why-head .lede{max-width:560px}
+.why-sub{margin:28px 0 0;font-weight:700;color:var(--ink)}
 .why-photo{margin:36px 0 0}
 .why-photo img{width:100%;border-radius:4px;aspect-ratio:4/3;object-fit:cover}
 .why-list{list-style:none;padding:0;margin:0;counter-reset:w;border-top:2px solid var(--teal-d)}
-.why-list li{counter-increment:w;position:relative;padding:30px 0 30px 64px;border-bottom:1px solid var(--mint-line)}
-.why-list li:before{content:counter(w);position:absolute;left:0;top:28px;width:40px;height:40px;border-radius:4px;background:var(--amber-soft);color:#8a5a1c;font-weight:700;font-size:1.15rem;display:grid;place-items:center}
-.why-list h3{font-size:clamp(1.25rem,1.8vw,1.5rem);margin-bottom:10px}
+.why-list li{counter-increment:w;position:relative;padding:22px 0 22px 60px;border-bottom:1px solid var(--mint-line)}
+.why-list li:before{content:counter(w);position:absolute;left:0;top:22px;width:36px;height:36px;border-radius:4px;background:var(--amber-soft);color:#8a5a1c;font-weight:700;font-size:1.05rem;display:grid;place-items:center}
 .why-list p{margin:0;color:var(--ink2)}
-@media (max-width:900px){.why-grid{grid-template-columns:1fr}.why-list li{padding-left:56px}}
+.why-list b{color:var(--ink)}
+.why-close{margin:32px 0 0;font-size:clamp(1.15rem,1.6vw,1.35rem);line-height:1.5;color:var(--ink);font-weight:600}
+.tracker-h{font-size:clamp(1.6rem,2.6vw,2.2rem);margin-bottom:18px}
+.method .method-foot{margin-top:0}
+@media (max-width:900px){.why-grid{grid-template-columns:1fr}.why-head{position:relative;top:0}.why-list li{padding-left:54px}}
 /* teal-tinted deliver box */
 .deliver{background:var(--mint)}
