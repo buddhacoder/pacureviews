@@ -3,145 +3,378 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CPAN Practice Question Bank · Alison Durant, RN</title>
-<meta name="description" content="50 original CPAN practice questions with an answer key and detailed rationales, plus a 10-question starter set. Written by Alison Durant, RN, 25 years of NSICU and PACU experience.">
-<!--
-  DRAFT sales page. NOT published, NOT connected to any payment account.
-  Edit ONLY the CONFIG block below. Until price + checkoutUrl are filled,
-  the page shows "Not on sale yet" and no buy button.
-  Never put a phone number, questions, answers, or rationales on this page.
--->
 <script>
-const CONFIG = {
-  price: "",          // Bank + starter set price, numbers only, e.g. "49". Blank = not on sale.
-  checkoutUrl: "",    // Payment link (e.g. a Stripe Payment Link). Blank = no buy button.
-  deliveryNote: "",   // How buyers receive it, e.g. "PDF sent to your email right after purchase."
-  contactEmail: "",   // Public contact email. Blank hides the contact line. (No phone numbers.)
-  showExamples: false, // Example Zoom/outreach box hidden on the live page.
+/* ===================== OFFER SETTINGS =====================
+   Fill these in to change the offer. Leave a value as "" to omit it.
+   price        Numbers only, e.g. "49". Shown only when checkoutUrl is also set.
+   checkoutUrl  Full https:// link to the checkout page.
+   contactEmail Public email for orders and questions. Never a phone number.
+   deliveryNote Overrides the delivery sentence in the offer section.
+   With price + checkoutUrl set, "Get the question bank" opens checkout.
+   With only contactEmail set, it opens an email to order.
+   ========================================================== */
+window.CONFIG = {
+  price: "",
+  checkoutUrl: "",
+  contactEmail: "",
+  deliveryNote: ""
 };
 </script>
-<style>
-:root{--navy:#142b4d;--teal:#1b7f7f;--teal2:#e6f3f3;--bg:#f5f7fa;--ink:#1c2836;--muted:#5a6878;--line:#dbe3ec;--amber:#9a5b00;--amberbg:#fff6e5}
-*{box-sizing:border-box}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;font-size:17px}
-.draft{background:#2b2b2b;color:#fff;font-size:13px;text-align:center;padding:7px 12px}
-header{background:var(--navy);color:#fff}
-.wrap{max-width:640px;margin:0 auto;padding:0 18px}
-.hero{padding:34px 0 30px}
-.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#bfe6e6;font-weight:700}
-h1{font-size:30px;line-height:1.18;margin:10px 0 12px}
-.lede{color:#dbe5f0;margin:0 0 18px}
-.by{display:flex;gap:12px;align-items:center;border-top:1px solid rgba(255,255,255,.18);padding-top:16px}
-.mono{flex:0 0 46px;height:46px;border-radius:50%;background:var(--teal);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px}
-.by b{display:block}.by span{font-size:14px;color:#c9d6e4}
-.accent{height:4px;background:#5fc4bd}
-.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin:16px 0}
-h2{font-size:20px;color:var(--navy);margin:0 0 10px}
-.price{font-size:36px;font-weight:800;color:var(--navy)}
-.btn{display:block;width:100%;text-align:center;border:0;background:var(--teal);color:#fff;font-weight:800;font-size:18px;padding:15px;border-radius:12px;text-decoration:none;margin-top:14px}
-.btn.off{background:#c9d2dc;color:#55606d;cursor:not-allowed}
-.status{display:inline-block;background:var(--amberbg);color:var(--amber);border:1px solid #f0d49c;font-weight:700;font-size:14px;border-radius:999px;padding:4px 12px}
-.fine{font-size:14px;color:var(--muted)}
-.inc{list-style:none;padding:0;margin:0}
-.inc li{padding:10px 0 10px 30px;border-bottom:1px solid var(--line);position:relative}
-.inc li:last-child{border-bottom:0}
-.inc li:before{content:"✓";position:absolute;left:4px;top:9px;color:var(--teal);font-weight:900}
-table{width:100%;border-collapse:collapse;font-size:15px}
-td{padding:9px 4px;border-bottom:1px solid var(--line)} td:last-child{text-align:right;font-weight:700;color:var(--navy)}
-tr:last-child td{border-bottom:0}
-.example{border:2px dashed #d19a2b;background:var(--amberbg);border-radius:14px;padding:18px;margin:22px 0}
-.tag{display:inline-block;background:#d19a2b;color:#fff;font-weight:800;font-size:12px;letter-spacing:.08em;border-radius:6px;padding:3px 8px;margin-bottom:8px}
-.example h3{margin:6px 0 4px;font-size:17px;color:#5c3b00}
-.quote{background:#fff;border-left:4px solid #d19a2b;padding:10px 12px;border-radius:6px;font-size:15px}
-footer{padding:20px 0 44px;font-size:12.5px;color:var(--muted)}
-.hidden{display:none}
-</style>
+<title>CPAN Practice Question Bank by Alison Durant, RN | PACU Reviews</title>
+<meta name="description" content="50 original CPAN practice questions with an answer key and a detailed rationale for every item, plus a 10-question starter set. Written by Alison Durant, RN, with 25 years of NSICU and PACU experience.">
+<link rel="canonical" href="https://buddhacoder.github.io/pacureviews/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CPAN Practice Question Bank by Alison Durant, RN">
+<meta property="og:description" content="Practice the priority. Learn the why. 50 original questions with detailed rationales, plus a 10-question starter set.">
+<meta property="og:url" content="https://buddhacoder.github.io/pacureviews/">
+<meta property="og:image" content="https://buddhacoder.github.io/pacureviews/assets/img/og-cpan-bank.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#13305a">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="preload" as="image" href="assets/img/cpan-bank-books.webp">
 </head>
 <body>
-<div class="draft" id="draftBar">Not on sale yet</div>
-<header>
-  <div class="wrap hero">
-    <div class="eyebrow">Certified Post Anesthesia Nurse · Exam Prep</div>
-    <h1>CPAN Practice Question Bank</h1>
-    <p class="lede">50 original questions with an answer key and detailed rationales, plus a 10-question starter set. Written by a nurse with 25 years at the bedside.</p>
-    <div class="by"><div class="mono">AD</div><div><b>Alison Durant, RN</b><span>25 years of NSICU and PACU experience</span></div></div>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="PACU Reviews home">
+      <span class="brand-mark" aria-hidden="true"><span>PR</span></span>
+      <span class="brand-name">PACU Reviews</span>
+    </a>
+    <nav class="nav-links" id="nav-links" aria-label="Main">
+      <a href="#who">Who it's for</a>
+      <a href="#inside">What's inside</a>
+      <a href="#method">How to study</a>
+      <a href="about.html">About Alison</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn btn-primary" href="#get">Get the question bank</a>
+    </nav>
+    <a class="btn btn-primary nav-cta-desk" href="#get">Get the question bank</a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
   </div>
-  <div class="accent"></div>
 </header>
 
-<div class="wrap">
-  <div class="card" id="buy">
-    <div id="priceRow"></div>
-    <a class="btn off" id="buyBtn" aria-disabled="true">Not on sale yet</a>
-    <p class="fine" id="buyNote">Payment details are coming. Check back soon.</p>
-  </div>
+<main id="main">
 
-  <div class="card">
-    <h2>What's included</h2>
-    <ul class="inc">
-      <li><b>50 original practice questions</b> written for CPAN exam prep</li>
-      <li><b>Quick answer key</b> for all 50</li>
-      <li><b>Detailed rationales</b> for every question, explaining why the best answer is best</li>
-      <li><b>Score tracker</b> by content area, so you know where to focus</li>
-      <li><b>Starter set:</b> 10 more practice questions with rationales</li>
+<!-- HERO -->
+<section class="hero" aria-labelledby="hero-h">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">CPAN exam prep from a PACU nurse</div>
+      <h1 id="hero-h">Practice the priority. Learn <em>the why.</em> Sit the CPAN ready.</h1>
+      <p class="lede">The CPAN Practice Question Bank: 50 original questions with an answer key and a detailed rationale for every item, plus a 10-question starter set. Written by Alison Durant, RN, from 25 years of NSICU and PACU experience.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#get">Get the question bank <span class="arr" aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn-ghost" href="#inside">See what's inside</a>
+      </div>
+      <div class="hero-byline">
+        <div class="mono" aria-hidden="true">AD</div>
+        <div><b>Written by Alison Durant, RN</b><span>25 years of NSICU and PACU experience. Every question her own.</span></div>
+      </div>
+    </div>
+    <div class="hero-art">
+      <img src="assets/img/cpan-bank-books.webp" width="900" height="870" alt="The CPAN Practice Question Bank by Alison Durant, RN, shown with the CPAN Practice Questions Starter Set">
+      <div class="tag t1"><b>60</b>original questions</div>
+      <div class="tag t2"><b>Every item</b>has a full rationale</div>
+    </div>
+  </div>
+  <div class="proof">
+    <ul class="wrap">
+      <li><b>50</b><span>question bank in four content areas</span></li>
+      <li><b>+10</b><span>question starter set with rationales</span></li>
+      <li><b>1:1</b><span>a rationale for every question</span></li>
+      <li><b>4</b><span>area score tracker to aim your review</span></li>
     </ul>
   </div>
+</section>
 
-  <div class="card">
-    <h2>How the 50 questions are organized</h2>
-    <table>
-      <tr><td>Perianesthesia Monitoring and Intervention</td><td>18</td></tr>
-      <tr><td>Anesthesia</td><td>12</td></tr>
-      <tr><td>Physiology</td><td>9</td></tr>
-      <tr><td>Comfort, Safety, and Professional Practice</td><td>11</td></tr>
-    </table>
+<!-- WHO -->
+<section class="sec" id="who" aria-labelledby="who-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Who it's for</div>
+      <h2 id="who-h">For the perianesthesia nurse who is <em>ready to earn the letters.</em></h2>
+      <p class="lede">You already do the work. You recover fresh post-op patients, catch the subtle change, and know when something is off. This bank is for turning that bedside judgment into exam-day confidence.</p>
+    </div>
+    <div class="who-grid">
+      <div class="who-item"><span class="num">i.</span><div><h3>You work in PACU or perianesthesia</h3><p>You want the CPAN credential to reflect what you already know, and you want to prepare in a way that respects your experience.</p></div></div>
+      <div class="who-item"><span class="num">ii.</span><div><h3>You study after long shifts</h3><p>Your study time is the hour after a 12-hour shift or a quiet day off. You need focused practice, not another course to sit through.</p></div></div>
+      <div class="who-item"><span class="num">iii.</span><div><h3>You want to practice, not just watch</h3><p>You learn by answering, getting it wrong, and understanding why. Original questions with real rationales give you that loop.</p></div></div>
+      <div class="who-item"><span class="num">iv.</span><div><h3>You want to know where you stand</h3><p>You want a clear read on your strong and weak areas, so the next study hour goes where it counts.</p></div></div>
+    </div>
   </div>
+</section>
 
-  <div class="card">
-    <h2>How to get the most from it</h2>
-    <p style="margin:0">Answer a full section before you read any rationale. Read every rationale, including for the ones you got right, because the reasoning is where the learning happens. Track your score by content area, spend extra time where you scored lowest, and retake those questions a week later.</p>
+<!-- PAIN -->
+<section class="sec dark" id="problem" aria-labelledby="pain-h">
+  <div class="wrap pain-grid">
+    <figure class="pain-photo">
+      <img src="assets/img/study-after-shift.webp" width="1152" height="864" loading="lazy" alt="Folded navy scrubs, a stethoscope, and an open notebook on a kitchen table under a desk lamp at night">
+      <figcaption>After the shift, before the exam.</figcaption>
+    </figure>
+    <div>
+      <div class="eyebrow">The real problem</div>
+      <h2 id="pain-h">You know the bedside. <em>The exam asks it differently.</em></h2>
+      <p class="lede" style="margin-top:22px">You already know the work. What is hard is translating years of hands-on care into the way a certification exam frames a decision.</p>
+      <ul class="pain-list">
+        <li><span class="n">01</span><div><h3>Every answer looks partly right</h3><p>Four reasonable options, one best answer. The exam rewards knowing what comes first, and that is a skill you build with deliberate practice.</p></div></li>
+        <li><span class="n">02</span><div><h3>Your time and energy are already spent</h3><p>Studying after a full shift means you need practice that is efficient and tells you exactly what to review next.</p></div></li>
+        <li><span class="n">03</span><div><h3>Big review courses cost a lot</h3><p>Hours of video can be valuable, but many nurses mainly need quality questions and clear explanations they can work through on their own schedule.</p></div></li>
+        <li><span class="n">04</span><div><h3>The fear of sitting it unprepared</h3><p>Not knowing whether you are ready is its own kind of stress. A score you can track by content area replaces the guessing with a plan.</p></div></li>
+      </ul>
+      <p class="pull">Knowing the right thing to do and recognizing <em>the best answer</em> among four plausible ones are two different skills. This bank trains the second one.</p>
+    </div>
   </div>
+</section>
 
-  <div class="card">
-    <h2>About the author</h2>
-    <p style="margin:0"><b>Alison Durant, RN</b>, has 25 years of experience in neurosurgical intensive care (NSICU) and the PACU. She wrote every question in this bank herself, with the bedside reasoning behind each answer.</p>
+<!-- PROMISE -->
+<section class="sec promise" aria-labelledby="promise-h">
+  <div class="wrap">
+    <div class="sec-head center">
+      <div class="eyebrow">The approach</div>
+      <h2 id="promise-h">Questions written at the bedside, <em>explained like a preceptor would.</em></h2>
+      <p class="lede">Alison Durant, RN wrote every question in this bank herself, drawing on 25 years of NSICU and PACU nursing. Each one is built to make you choose the priority, then shows you the reasoning.</p>
+    </div>
+    <div class="pillars">
+      <article class="pillar">
+        <div class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
+        <h3>Original, nurse-written questions</h3>
+        <p>Not recycled from a test bank. Every stem and option was written by Alison, from 25 years of NSICU and PACU nursing.</p>
+      </article>
+      <article class="pillar">
+        <div class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2Z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8Z"/></svg></div>
+        <h3>A rationale for every item</h3>
+        <p>Each answer comes with the reasoning: why the best answer is the priority and why the others fall short. That is where the learning happens.</p>
+      </article>
+      <article class="pillar">
+        <div class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div>
+        <h3>A score tracker that aims your review</h3>
+        <p>Record your results in four content areas and see at a glance where to spend your next study hour, then retake those questions a week later.</p>
+      </article>
+    </div>
   </div>
+</section>
 
-  <div class="card">
-    <h2>Good to know</h2>
-    <p class="fine" style="margin:0 0 8px"><b>Original questions.</b> All questions are original and written for study purposes. They are not actual exam questions, and completing them does not guarantee a passing score.</p>
-    <p class="fine" style="margin:0 0 8px"><b>Not affiliated with ABPANC or ASPAN.</b> CPAN is a credential of the American Board of Perianesthesia Nursing Certification (ABPANC). This product is independent and is not affiliated with, sponsored by, or endorsed by ABPANC or ASPAN.</p>
-    <p class="fine" style="margin:0 0 8px"><b>Educational use only.</b> For exam preparation only. Not a substitute for clinical judgment, facility policy, or current practice guidelines. For the official exam content outline, use the current ABPANC Candidate Handbook.</p>
-    <p class="fine" style="margin:0"><b>Personal use license.</b> Licensed for the personal, non-commercial study use of the original purchaser. Copying, sharing, reselling, or posting it online is not permitted.</p>
+<!-- INSIDE -->
+<section class="sec inside" id="inside" aria-labelledby="inside-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">What's inside</div>
+      <h2 id="inside-h">Sixty original questions, <em>organized the way you'll study.</em></h2>
+      <p class="lede">The 50-question bank is organized into four content areas, followed by a quick answer key, full answers and rationales, and a score tracker. The 10-question starter set gives you a warm-up with its own rationales.</p>
+    </div>
+    <div class="inside-grid">
+      <div>
+        <div class="areas" role="list" aria-label="Question bank content areas">
+          <div class="area" role="listitem">
+            <div class="area-top"><h3>Perianesthesia Monitoring and Intervention</h3><span class="q">18<small>Q</small></span></div>
+            <div class="bar" aria-hidden="true"><i style="width:100%"></i></div>
+            <div class="range">Questions 1&ndash;18</div>
+          </div>
+          <div class="area" role="listitem">
+            <div class="area-top"><h3>Anesthesia</h3><span class="q">12<small>Q</small></span></div>
+            <div class="bar" aria-hidden="true"><i style="width:66.7%"></i></div>
+            <div class="range">Questions 19&ndash;30</div>
+          </div>
+          <div class="area" role="listitem">
+            <div class="area-top"><h3>Physiology</h3><span class="q">9<small>Q</small></span></div>
+            <div class="bar" aria-hidden="true"><i style="width:50%"></i></div>
+            <div class="range">Questions 31&ndash;39</div>
+          </div>
+          <div class="area" role="listitem">
+            <div class="area-top"><h3>Additional Content: Comfort, Safety, and Professional Practice</h3><span class="q">11<small>Q</small></span></div>
+            <div class="bar" aria-hidden="true"><i style="width:61.1%"></i></div>
+            <div class="range">Questions 40&ndash;50</div>
+          </div>
+        </div>
+      </div>
+      <div class="inside-side">
+      <figure class="desk">
+        <img src="assets/img/cpan-bank-desk.webp" width="1400" height="1050" loading="lazy" alt="The CPAN Practice Question Bank and the Starter Set on a desk beside a stethoscope and coffee">
+      </figure>
+        <ul class="incl">
+          <li><b>Quick answer key</b>Check a full section in seconds.</li>
+          <li><b>Full answers and rationales</b>The reasoning behind every item.</li>
+          <li><b>Score tracker</b>Results by all four content areas.</li>
+          <li><b>Starter set: 10 more questions</b>Original, each with a rationale.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="anatomy">
+      <div class="qcard" aria-label="Illustration of how each practice question is laid out">
+        <div class="hd"><span>Question format</span><span>Best answer</span></div>
+        <div class="sk" style="width:96%"></div><div class="sk" style="width:88%"></div><div class="sk" style="width:62%"></div>
+        <div class="opt"><b>A</b><div class="sk" style="max-width:70%"></div></div>
+        <div class="opt best"><b>B</b><div class="sk" style="max-width:84%;background:#cfe9e1"></div></div>
+        <div class="opt"><b>C</b><div class="sk" style="max-width:58%"></div></div>
+        <div class="opt"><b>D</b><div class="sk" style="max-width:76%"></div></div>
+        <div class="rat"><div class="lbl">Rationale</div><div class="sk" style="width:100%"></div><div class="sk" style="width:92%"></div><div class="sk" style="width:70%"></div></div>
+      </div>
+      <div>
+        <div class="eyebrow">How each question works</div>
+        <h2>Built to train <em>clinical priority.</em></h2>
+        <ul class="anat-list">
+          <li><b>A realistic clinical stem.</b> A situation you could meet in Phase I recovery, framed the way a certification question frames it.</li>
+          <li><b>Four options, A through D.</b> Several may be partly true. Your job is to choose the priority or the most accurate one.</li>
+          <li><b>A rationale you can learn from.</b> Why the best answer wins and why the others do not, so the reasoning carries over to the next question.</li>
+        </ul>
+        <p class="note">Illustration of the layout only. The bank's questions are shared with purchasers and are not published online.</p>
+      </div>
+    </div>
   </div>
+</section>
 
-  <div class="card hidden" id="contactCard">
-    <h2>Questions?</h2>
-    <p style="margin:0">Email <a id="contactLink" href="#"></a></p>
+<!-- METHOD -->
+<section class="sec method" id="method" aria-labelledby="method-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">How to study with it</div>
+      <h2 id="method-h">Alison's method: <em>five steps from inside the bank.</em></h2>
+      <p class="lede">The bank works best as a feedback loop, not a quiz you take once. This is how Alison recommends using it, straight from the guidance inside the bank.</p>
+    </div>
+    <ol class="steps">
+      <li class="step"><span class="k">01</span><h3>Answer a full section first</h3><p>Work through a content area before you look at any rationale. Commit to an answer the way you would on exam day.</p></li>
+      <li class="step"><span class="k">02</span><h3>Record your score by area</h3><p>Write your results on the score tracker for each of the four content areas. Now you have data, not a feeling.</p></li>
+      <li class="step"><span class="k">03</span><h3>Read every rationale</h3><p>Including the questions you got right. The reasoning is where the learning happens, and a lucky guess still needs the why.</p></li>
+      <li class="step"><span class="k">04</span><h3>Focus where you scored lowest</h3><p>Put extra review into your weakest area, then retake those questions in a week to confirm it stuck.</p></li>
+      <li class="step"><span class="k">05</span><h3>Practice the best answer</h3><p>Several options may be partly true, but only one is the priority or the most accurate. Train yourself to find it.</p></li>
+    </ol>
+    <div class="method-foot">
+      <div class="tracker" aria-label="Score tracker layout">
+        <div class="th"><span>Score Tracker</span><small>By content area</small></div>
+        <div class="tracker-scroll"><table>
+          <thead><tr><th>Content area</th><th class="c">Questions</th><th class="c">Correct</th><th class="c">Percent</th></tr></thead>
+          <tbody>
+            <tr><td>Perianesthesia Monitoring and Intervention</td><td class="c">18</td><td class="e"><span></span></td><td class="e"><span></span></td></tr>
+            <tr><td>Anesthesia</td><td class="c">12</td><td class="e"><span></span></td><td class="e"><span></span></td></tr>
+            <tr><td>Physiology</td><td class="c">9</td><td class="e"><span></span></td><td class="e"><span></span></td></tr>
+            <tr><td>Comfort, Safety, and Professional Practice</td><td class="c">11</td><td class="e"><span></span></td><td class="e"><span></span></td></tr>
+            <tr class="tot"><td>Total</td><td class="c">50</td><td class="e"><span></span></td><td class="e"><span></span></td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div>
+        <h3 style="font-size:clamp(1.6rem,2.6vw,2.2rem);margin-bottom:18px">Your next study hour, <em class="i">already decided.</em></h3>
+        <p>After the first pass, the tracker tells you which area needs you most. Review that area, read the rationales again, and retake those questions a week later. Watching that percentage climb is how you know you are getting ready.</p>
+        <p class="muted" style="margin:0">Use the official ABPANC Candidate Handbook for the current exam outline, and use this bank to practice how to think through it.</p>
+      </div>
+    </div>
   </div>
+</section>
 
+<!-- ABOUT -->
+<section class="sec about-band" id="about" aria-labelledby="about-h">
+  <div class="wrap about-grid">
+    <div class="about-visual">
+      <img src="assets/img/cpan-bank-desk.webp" width="1280" height="960" loading="lazy" alt="The CPAN Practice Question Bank and Starter Set on a desk">
+      <div class="cred"><b>25</b><span>years of NSICU and PACU experience behind every question</span></div>
+    </div>
+    <div class="about-copy">
+      <div class="eyebrow">About the author</div>
+      <h2 id="about-h">Written by <em>Alison Durant, RN.</em></h2>
+      <p class="lede">Alison has spent 25 years caring for patients in the NSICU and the PACU, two settings where the first move matters most.</p>
+      <p>NSICU and PACU nursing both demand constant assessment and fast, correct prioritization. That is the judgment the CPAN asks you to show, and it is the judgment Alison built these questions around.</p>
+      <p>She wrote every question in the bank herself, with a rationale that explains the reasoning the way an experienced colleague would at the bedside.</p>
+      <div class="facts">
+        <div class="fact"><b>NSICU and PACU</b><span>25 years at the bedside in both settings</span></div>
+        <div class="fact"><b>Original work</b><span>Every question and rationale written by Alison</span></div>
+      </div>
+      <a class="btn btn-ghost" href="about.html">Read more about Alison and the bank</a>
+    </div>
+  </div>
+</section>
 
-  <footer>
-    Copyright 2026 Alison Durant, RN. All rights reserved. · Not affiliated with or endorsed by ABPANC or ASPAN. · CPAN is a credential of ABPANC.
-  </footer>
-</div>
+<!-- FAQ -->
+<section class="sec faq" id="faq" aria-labelledby="faq-h">
+  <div class="wrap faq-grid">
+    <div class="faq-side">
+      <div class="eyebrow">Questions</div>
+      <h2 id="faq-h">Good to know <em>before you start.</em></h2>
+      <p class="lede" style="margin-top:20px">Straight answers about what you get and how to use it.</p>
+      <a class="btn btn-primary" href="#get" style="margin-top:12px">Get the question bank <span class="arr" aria-hidden="true">&rarr;</span></a>
+    </div>
+    <div class="faq-list">
+      <details open><summary>What exactly do I receive?</summary><div class="a"><p>The CPAN Practice Question Bank (50 original questions in four content areas, a quick answer key, full answers and rationales, and a score tracker) and the Starter Set (10 more original questions with rationales). Both are delivered as a PDF for your personal study.</p></div></details>
+      <details><summary>Are these real CPAN exam questions?</summary><div class="a"><p>No. Every question is original, written by Alison Durant, RN for practice. They are not actual exam questions. They are designed to build the skill the exam rewards: choosing the best answer and understanding why.</p></div></details>
+      <details><summary>Who wrote the questions?</summary><div class="a"><p>Alison Durant, RN, who brings 25 years of NSICU and PACU experience. She wrote every question and rationale herself.</p></div></details>
+      <details><summary>How should I use the bank?</summary><div class="a"><p>Answer a full section before reading any rationale, record your score for each content area, read every rationale (including the ones you got right), focus extra review on your lowest area, and retake those questions in a week. The full method is in the <a href="#method">How to study</a> section above.</p></div></details>
+      <details><summary>Will this guarantee that I pass?</summary><div class="a"><p>No practice resource can promise a passing score, and this one does not. It gives you realistic practice, clear reasoning, and a way to see where to focus. Use it alongside the current ABPANC Candidate Handbook, which contains the official exam outline.</p></div></details>
+      <details><summary>Is this affiliated with ABPANC or ASPAN?</summary><div class="a"><p>No. The bank is an independent study resource and is not affiliated with, sponsored by, or endorsed by ABPANC or ASPAN. CPAN is a credential of ABPANC.</p></div></details>
+      <details><summary>Can I share it with my unit or study group?</summary><div class="a"><p>The bank is licensed for the personal, non-commercial study use of the original purchaser. Copying, sharing, reselling, or posting it online is not permitted. If colleagues would like it, they can get their own copy here.</p></div></details>
+      <details><summary>Is it a substitute for clinical guidelines?</summary><div class="a"><p>No. It is for educational use only and is not a substitute for clinical judgment, facility policy, or current practice guidelines.</p></div></details>
+    </div>
+  </div>
+</section>
 
-<script>
-(function(){
-  const C=CONFIG,$=id=>document.getElementById(id);
-  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const price=String(C.price||"").replace(/[^0-9.]/g,"");
-  const live=!!(price && /^https:\/\//.test(C.checkoutUrl||""));
-  if(live){
-    $("draftBar").classList.add("hidden");
-    $("priceRow").innerHTML=`<div class="price">$${esc(price)}</div><div class="fine">50-question bank + 10-question starter set</div>`;
-    const b=$("buyBtn"); b.classList.remove("off"); b.removeAttribute("aria-disabled"); b.href=C.checkoutUrl; b.target="_blank"; b.rel="noopener"; b.textContent=`Buy now · $${price}`;
-    $("buyNote").textContent=C.deliveryNote||"";
-  } else {
-    $("priceRow").innerHTML=`<span class="status">Coming soon</span>`;
-  }
-  if(C.contactEmail){ $("contactCard").classList.remove("hidden"); $("contactLink").href="mailto:"+C.contactEmail; $("contactLink").textContent=C.contactEmail; }
-})();
-</script>
+<!-- OFFER -->
+<section class="sec offer" id="get" aria-labelledby="get-h">
+  <div class="wrap">
+    <div class="offer-grid">
+      <div>
+        <div class="offer-head">
+          <div class="eyebrow">Get the question bank</div>
+          <h2>Make your next study hour <em style="color:var(--teal)">count.</em></h2>
+          <p class="lede">Sixty original questions, a rationale for every one, and a tracker that tells you where to focus. Written by a nurse who has spent 25 years where you work.</p>
+        </div>
+        <div class="offer-art" style="margin-top:36px"><img src="assets/img/cpan-bank-books.webp" width="900" height="870" loading="lazy" alt="CPAN Practice Question Bank and Starter Set"></div>
+      </div>
+      <div class="offer-card">
+        <div class="eyebrow">The complete set</div>
+        <h2 id="get-h">CPAN Practice Question Bank</h2>
+        <p class="by">with the 10-question Starter Set &middot; by Alison Durant, RN</p>
+        <div class="price-row" data-show-price hidden><b data-price></b><span>one-time purchase</span></div>
+        <ul class="recv">
+          <li><b>50 original practice questions</b> across four content areas</li>
+          <li><b>Quick answer key</b> plus <b>full answers and detailed rationales</b></li>
+          <li><b>Score tracker</b> for Perianesthesia Monitoring and Intervention, Anesthesia, Physiology, and Comfort, Safety, and Professional Practice</li>
+          <li><b>Starter Set:</b> 10 more original questions with rationales</li>
+          <li><b>Alison's study method</b> for turning your scores into a review plan</li>
+        </ul>
+        <a class="btn btn-primary" data-buy hidden href="#get">Get the question bank <span class="arr" aria-hidden="true">&rarr;</span></a>
+        <div class="deliver">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M9 15h6"/><path d="M9 11h2"/></svg>
+          <div><b style="color:var(--ink)">Sold directly by Alison Durant, RN.</b> <span data-delivery>After purchase, you receive the 50-question bank and the 10-question starter set as a PDF for your personal study.</span></div>
+        </div>
+        <p class="contact-line" data-show-email hidden>Questions before you buy? Email <a data-email href="#get"></a></p>
+        <p class="license">Licensed for the personal, non-commercial study use of the original purchaser. Original practice questions; not actual exam questions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><span>PR</span></span><span class="brand-name">PACU Reviews</span></a>
+        <p class="blurb">CPAN exam prep written by Alison Durant, RN, with 25 years of NSICU and PACU experience. Original questions, real rationales, and a clear way to study.</p>
+      </div>
+      <div>
+        <h4>The bank</h4>
+        <ul><li><a href="#inside">What's inside</a></li><li><a href="#method">How to study</a></li><li><a href="#faq">FAQ</a></li><li><a href="#get">Get the question bank</a></li></ul>
+      </div>
+      <div>
+        <h4>About</h4>
+        <ul><li><a href="about.html">About Alison</a></li><li><a href="about.html#terms">Terms of use</a></li><li><a href="https://www.cpancapa.org/" rel="noopener">ABPANC official site</a></li><li data-show-email hidden><a data-email href="#get"></a></li></ul>
+      </div>
+    </div>
+    <div class="legal">
+      <p>&copy; 2026 Alison Durant, RN. All rights reserved. The CPAN Practice Question Bank is licensed for the personal, non-commercial study use of the original purchaser. Copying, sharing, reselling, or posting online is not permitted.</p>
+      <p>Not affiliated with, sponsored by, or endorsed by ABPANC or ASPAN. CPAN&reg; is a registered credential of ABPANC. All questions are original practice questions, not actual exam questions, and completing them does not guarantee a passing score. For educational use only; not a substitute for clinical judgment, facility policy, or current practice guidelines. For the official exam outline, see the current ABPANC Candidate Handbook.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="mcta"><a class="btn btn-primary" href="#get">Get the question bank <span class="arr" aria-hidden="true">&rarr;</span></a></div>
+
+<script src="assets/js/site.js"></script>
 </body>
 </html>
