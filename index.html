@@ -120,14 +120,6 @@ footer{padding:20px 0 44px;font-size:12.5px;color:var(--muted)}
     <p style="margin:0">Email <a id="contactLink" href="#"></a></p>
   </div>
 
-  <section class="example" id="examples">
-    <span class="tag">EXAMPLE ONLY · NOT SCHEDULED · NOT FOR SALE</span>
-    <p class="fine" style="margin:0 0 6px;color:#5c3b00">These are ideas for later. No date is set, and nothing here is being offered.</p>
-    <h3>Example: live Zoom review</h3>
-    <p class="fine" style="color:#5c3b00;margin:0 0 10px">A possible future live review session on Zoom. Not scheduled, no price set.</p>
-    <h3>Example: share message</h3>
-    <div class="quote">"I wrote a CPAN practice bank: 50 original questions with full rationales, plus a 10-question starter set. Here's the link: [LINK]"</div>
-  </section>
 
   <footer>
     Copyright 2026 Alison Durant, RN. All rights reserved. · Not affiliated with or endorsed by ABPANC or ASPAN. · CPAN is a credential of ABPANC.
@@ -149,7 +141,6 @@ footer{padding:20px 0 44px;font-size:12.5px;color:var(--muted)}
     $("priceRow").innerHTML=`<span class="status">Coming soon</span>`;
   }
   if(C.contactEmail){ $("contactCard").classList.remove("hidden"); $("contactLink").href="mailto:"+C.contactEmail; $("contactLink").textContent=C.contactEmail; }
-  if(!C.showExamples) $("examples").classList.add("hidden");
 })();
 </script>
 </body>
