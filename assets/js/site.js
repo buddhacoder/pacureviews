@@ -45,6 +45,34 @@
     var mail = 'mailto:' + email + '?subject=' + encodeURIComponent('PACU Reviews CPAN review');
     $('[data-buy]').forEach(function (a) { a.href = mail; show(a); });
   }
+  // Free sample section: appears only when leadFormAction is a full https:// address.
+  var leadAction = String(C.leadFormAction || '').trim();
+  if (/^https:\/\/[^\s]+$/i.test(leadAction)) {
+    var sec = document.getElementById('sample'), form = document.querySelector('[data-lead-form]');
+    if (sec && form) {
+      form.action = leadAction;
+      var em = form.querySelector('[name=email]'), err = document.getElementById('lead-err');
+      var check = function () {
+        var v = em.value.trim(), msg = '';
+        if (!v) msg = 'Enter your email address so the sample has somewhere to go.';
+        else if (!/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(v)) msg = 'That email address looks incomplete. It should look like name@example.com.';
+        em.setAttribute('aria-invalid', msg ? 'true' : 'false');
+        err.textContent = msg; err.hidden = !msg;
+        return !msg;
+      };
+      em.addEventListener('blur', function () { if (em.value.trim()) check(); });
+      em.addEventListener('input', function () { if (em.getAttribute('aria-invalid') === 'true') check(); });
+      form.addEventListener('submit', function (e) { if (!check()) { e.preventDefault(); em.focus(); } });
+      show(sec);
+      if (hasEmail) {
+        $('[data-lead-email]').forEach(function (p) {
+          var a = p.querySelector('[data-email-link]');
+          a.href = 'mailto:' + email + '?subject=' + encodeURIComponent('Free sample from PACU Reviews'); a.textContent = email;
+          show(p);
+        });
+      }
+    }
+  }
   if (hasEmail) {
     $('[data-email]').forEach(function (a) { a.href = 'mailto:' + email; a.textContent = email; });
     $('[data-show-email]').forEach(show);

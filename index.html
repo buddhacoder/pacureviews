@@ -10,6 +10,9 @@
    checkoutUrl  Full https:// link to the checkout page.
    contactEmail Public email for orders and questions. Never a phone number.
    deliveryNote Overrides the delivery sentence in the offer section.
+   leadFormAction Full https:// address your form service gives you. Leave "" and the
+                "Get a free sample" section stays hidden. When set, the section appears
+                and the form posts there. If contactEmail is also set, an email line shows too.
    With price + checkoutUrl set, the button in the offer section opens checkout.
    With only contactEmail set, it opens an email to order.
    ========================================================== */
@@ -17,7 +20,8 @@ window.CONFIG = {
   price: "",
   checkoutUrl: "",
   contactEmail: "",
-  deliveryNote: ""
+  deliveryNote: "",
+  leadFormAction: ""
 };
 </script>
 <title>PACU Reviews: a CPAN review for PACU nurses, by Alison Durant, RN</title>
@@ -83,6 +87,7 @@ window.CONFIG = {
   <div class="wrap">
     <div class="work-line">
       <p><b>This is the work.</b> The CPAN wants to watch you do it when all four answers sound right.</p>
+      <a class="btn btn-teal" href="#get">See what you actually get.</a>
     </div>
   </div>
 </section>
@@ -113,6 +118,7 @@ window.CONFIG = {
         </div>
       </div>
       <p class="after">If you want to sit it once, practice the question the exam actually asks.</p>
+      <p class="cta"><a class="btn btn-navy" href="#get">See what you actually get.</a></p>
     </div>
   </div>
 </section>
@@ -135,7 +141,32 @@ window.CONFIG = {
       <p>The bank is 50 questions in four areas, so you can score yourself by area. The Starter Set is 10 more.</p>
       <p>The review follows the weighting of ABPANC's published CPAN blueprint: monitoring and intervention 35%, anesthesia 24%, physiology 18%, care considerations 14%, professional practice 9%.</p>
       <p class="honest">These are original practice questions, not actual exam items, and completing them does not guarantee a passing score. PACU Reviews is not affiliated with ABPANC or ASPAN.</p>
-      <p style="margin:0"><a href="about.html">More about Alison</a></p>
+      <p class="cta"><a class="btn btn-navy" href="#get">See what you actually get.</a> <a class="alt" href="about.html">More about Alison</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="sample" id="sample" aria-labelledby="sm-h" data-lead hidden>
+  <div class="wrap sample-grid">
+    <div>
+      <h2 id="sm-h">Not sure yet? Get a free sample.</h2>
+      <p>A free sample from the bank, so you can see how Alison writes a question and its rationale before you decide.</p>
+    </div>
+    <div>
+      <form class="lead" data-lead-form method="post" novalidate>
+        <div class="field">
+          <label for="lead-name">Name <span>(optional)</span></label>
+          <input id="lead-name" name="name" type="text" autocomplete="given-name">
+        </div>
+        <div class="field">
+          <label for="lead-email">Email</label>
+          <input id="lead-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="lead-err">
+          <p class="err" id="lead-err" role="alert" hidden></p>
+        </div>
+        <button class="btn btn-navy" type="submit">Send me the sample</button>
+        <p class="fine">Your email is used to send the sample. Nothing else is on this form.</p>
+      </form>
+      <p class="fine" data-lead-email hidden>Prefer email? Write to <a data-email-link href="#sample"></a></p>
     </div>
   </div>
 </section>
@@ -149,13 +180,20 @@ window.CONFIG = {
       <a class="btn btn-cream" data-buy hidden href="#get">Get the CPAN review</a>
       <p><span data-delivery>Alison sells PACU Reviews herself. Licensed for your personal study.</span></p>
       <p data-show-email hidden>Questions first? Email <a data-email href="#get" style="color:var(--cream)"></a></p>
+      <p class="trust">A nurse with 25 years of NSICU and PACU wrote every question, it is licensed for your personal study, and it is independent of ABPANC and ASPAN. It will not promise you a passing score, and nothing honest can.</p>
     </div>
     <div>
-      <ol>
-        <li><b>The three-hour CPAN review</b><span>built around her questions</span></li>
-        <li><b>The CPAN Practice Question Bank</b><span>50 questions, with a quick key, rationales, and a score tracker</span></li>
-        <li><b>The Starter Set</b><span>10 questions, with rationales</span></li>
+      <ol class="stack">
+        <li><b>The three-hour CPAN review</b><span>Split the way the exam is weighted. It keeps stopping, so you answer her questions before anyone explains them.</span></li>
+        <li><b>The CPAN Practice Question Bank</b><span>50 original questions in four areas, each with a detailed rationale. A quick answer key and a score tracker come with it.</span></li>
+        <li><b>The Starter Set</b><span>10 more questions, with rationales.</span></li>
       </ol>
+      <div class="who">
+        <h3>Who it's for</h3>
+        <p>PACU nurses working toward the CPAN, whose hours are in Phase I, who would rather practice choosing the first action than reread content.</p>
+        <h3>Who it isn't for</h3>
+        <p>Anyone looking for actual exam questions. ABPANC does not release them, and these are original practice questions.</p>
+      </div>
       <p class="fine">Licensed for the personal, non-commercial study use of the original purchaser. Each nurse on your unit needs their own copy.</p>
     </div>
   </div>
@@ -164,18 +202,24 @@ window.CONFIG = {
 <section class="sec" id="faq" aria-labelledby="faq-h">
   <div class="wrap split">
     <div class="side"><h2 id="faq-h">Questions nurses ask</h2></div>
-    <div class="faq">
-      <details><summary>Is this for the CPAN?</summary><p>Yes. It is built for nurses whose hours are in Phase I PACU, and it follows the weighting of the CPAN blueprint.</p></details>
-      <details><summary>Are these real exam questions?</summary><p>No. Every question is an original practice question written by Alison. ABPANC does not release exam questions, and nothing here is copied from the exam or another test bank.</p></details>
-      <details><summary>Will this guarantee I pass?</summary><p>No, and nothing honest can. Completing the questions does not guarantee a passing score. What you get is practice on the kind of question the exam asks and a clear read on your weakest area.</p></details>
-      <details><summary>Do I still need the official outline?</summary><p>Yes. The current ABPANC Candidate Handbook is the official exam outline. The review follows its weighting.</p></details>
-      <details><summary>Is PACU Reviews part of ABPANC or ASPAN?</summary><p>No. PACU Reviews is independent. It is not affiliated with, sponsored by, or endorsed by ABPANC or ASPAN.</p></details>
-      <details><summary>Can I share the bank with my unit?</summary><p>The bank is licensed to the person who buys it, for personal study. Please do not copy, share, resell, or post it. Each nurse on your unit needs their own copy.</p></details>
+    <div>
+      <div class="faq">
+        <details><summary>I already work PACU. Is it worth it?</summary><p>You already know the room. The exam asks something else: which of four sensible answers is what you do first. Working the unit doesn't practice choosing between answers that all sound right. That is what the review and the bank are for.</p></details>
+        <details><summary>How long does it take?</summary><p>The review is three hours, once. The bank is the part that takes weeks, on purpose: a section at a time, scored by area, then back to your weakest. The Starter Set is 10 more questions.</p></details>
+        <details><summary>Does it match the exam weighting?</summary><p>The three hours follow ABPANC's published CPAN blueprint: monitoring and intervention 35%, anesthesia 24%, physiology 18%, care considerations 14%, professional practice 9%. The bank's four areas are for scoring your own practice. The current ABPANC Candidate Handbook is still the official outline.</p></details>
+        <details><summary>Can I use it on my phone?</summary><p>That depends on how each piece is delivered, and it is set when you order. If you want to study on a phone, check the delivery details before you pay, or ask Alison first.</p></details>
+        <details><summary>What if I fail?</summary><p>There is no guarantee here. Completing the questions does not guarantee a passing score, and Alison does not promise one. What you get is practice on the kind of question the exam asks, and a clear read on your weakest area so your next study time goes there. You keep the bank to work through again.</p></details>
+        <details><summary>Are these real exam questions? Is this part of ABPANC?</summary><p>No to both. Every question is an original practice question written by Alison, and none is copied from the exam or another test bank. PACU Reviews is independent and is not affiliated with, sponsored by, or endorsed by ABPANC or ASPAN.</p></details>
+        <details><summary>Can I share the bank with my unit?</summary><p>The bank is licensed to the person who buys it, for personal study. Please do not copy, share, resell, or post it. Each nurse on your unit needs their own copy.</p></details>
+      </div>
+      <p class="cta faq-cta"><span>That's everything. See the whole offer in one place.</span> <a class="btn btn-navy" href="#get">See what you actually get.</a></p>
     </div>
   </div>
 </section>
 
 </main>
+
+<div class="mcta" aria-hidden="true"><a class="btn btn-teal" href="#get" tabindex="-1">See what you actually get.</a></div>
 
 <footer class="foot">
   <div class="wrap">
