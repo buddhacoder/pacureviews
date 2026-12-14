@@ -1,7 +1,7 @@
 # PACU Reviews
 
 Public site for **PACU Reviews**, the CPAN review by Alison Durant, RN: a three-hour review timed to the exam blueprint, plus the CPAN Practice Question Bank and Starter Set.
-Served by GitHub Pages at https://buddhacoder.github.io/pacureviews/
+Served by GitHub Pages at https://pacureviews.com/
 
 - `index.html`: sales page. Offer settings (price, checkout link, contact email, delivery note) are in the `window.CONFIG` block at the top.
 - `about.html`: about Alison, what's in the program, how the bank was written, terms of use.
