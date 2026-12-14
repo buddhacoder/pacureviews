@@ -10,18 +10,23 @@
    checkoutUrl  Full https:// link to the checkout page.
    contactEmail Public email for orders and questions. Never a phone number.
    deliveryNote Overrides the delivery sentence in the offer section.
-   leadFormAction Full https:// address your form service gives you. Leave "" and the
-                "Get a free sample" section stays hidden. When set, the section appears
-                and the form posts there. If contactEmail is also set, an email line shows too.
-   With price + checkoutUrl set, the button in the offer section opens checkout.
-   With only contactEmail set, it opens an email to order.
+   reserveFormAction Full https:// address your form service gives you for the
+                "Lock in the early rate" form. Leave "" and the form stays hidden,
+                unless the page is opened with ?preview=1 (to look at the form
+                before a destination exists). When set, the form appears and posts there.
+                Brevo (sibforms.com): uses fields EMAIL and FIRSTNAME.
+                Kit/ConvertKit: use fields email_address and first_name.
+                Formspree-style: use fields email and name.
+                (leadFormAction is still read if reserveFormAction is missing.)
+   With price + checkoutUrl set, the button in the offer section opens checkout and
+   the early-rate form hides. With only contactEmail set, the button opens an email.
    ========================================================== */
 window.CONFIG = {
   price: "",
   checkoutUrl: "",
   contactEmail: "",
   deliveryNote: "",
-  leadFormAction: ""
+  reserveFormAction: "https://219d50c6.sibforms.com/serve/MUIFAIWFxRxyCB9z4OlFFcW0CqQZhDlU5GFQ7xjO6mOmLRFaxTR8nkSvm2Qmlax8spgUvG5aqGrCXKASP9vMTpkFz4Y9VTD4nX4IoOE1eBG3NWofVPMEBUIjHqzrmczOkJkseZ35ae89-6H_VSnOGX71VxyZxUphF4w5XawWGwlRZdsBi2iWeRgL_ACXoFNMCYZApxKgY4fGEKHCBQ=="
 };
 </script>
 <title>PACU Reviews: a CPAN review for PACU nurses, by Alison Durant, RN</title>
@@ -31,7 +36,7 @@ window.CONFIG = {
 <meta property="og:title" content="You already know this room. PACU Reviews, by Alison Durant, RN">
 <meta property="og:description" content="The CPAN puts four answers in front of you and only one is what you do first. A three-hour review and a 50-question bank, all by Alison Durant, RN.">
 <meta property="og:url" content="https://buddhacoder.github.io/pacureviews/">
-<meta property="og:image" content="https://buddhacoder.github.io/pacureviews/assets/img/og-cpan-bank.jpg">
+<meta property="og:image" content="https://buddhacoder.github.io/pacureviews/assets/img/og-cpan-bundle.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1b3f7a">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
@@ -68,7 +73,7 @@ window.CONFIG = {
     <div class="hero-text">
       <p class="big">The exam doesn't grade you on that. It puts four answers in front of you. Every one of them sounds like something you would do. Only one is what you do first.</p>
       <p>PACU Reviews is how you practice that. Not another long lecture you hope sticks.</p>
-      <a class="btn btn-teal" href="#get">See what you actually get.</a>
+      <a class="btn btn-teal" href="#get" data-cta>Lock in the early rate</a>
     </div>
   </div>
   <div class="hero-photos">
@@ -87,7 +92,7 @@ window.CONFIG = {
   <div class="wrap">
     <div class="work-line">
       <p><b>This is the work.</b> The CPAN wants to watch you do it when all four answers sound right.</p>
-      <a class="btn btn-teal" href="#get">See what you actually get.</a>
+      <a class="btn btn-teal" href="#get" data-cta>Lock in the early rate</a>
     </div>
   </div>
 </section>
@@ -118,22 +123,17 @@ window.CONFIG = {
         </div>
       </div>
       <p class="after">If you want to sit it once, practice the question the exam actually asks.</p>
-      <p class="cta"><a class="btn btn-navy" href="#get">See what you actually get.</a></p>
+      <p class="cta"><a class="btn btn-navy" href="#get" data-cta>Lock in the early rate</a></p>
     </div>
   </div>
 </section>
 
 <section class="sec cream" id="bank" aria-labelledby="bk-h">
   <div class="wrap bank">
-    <div>
-      <figure class="desk">
-        <img src="assets/img/cpan-bank-desk.webp" width="1400" height="1050" loading="lazy" alt="The CPAN Practice Question Bank and the Starter Set by Alison Durant, RN, on a desk">
-      </figure>
-      <div class="covers">
-        <img src="assets/img/cpan-bank-cover.webp" width="800" height="1035" loading="lazy" alt="Cover of the CPAN Practice Question Bank, 50 original questions, written by Alison Durant, RN">
-        <img src="assets/img/cpan-starter-cover.webp" width="800" height="1035" loading="lazy" alt="Cover of the CPAN Starter Set, 10 questions with rationales, written by Alison Durant, RN">
-      </div>
-    </div>
+    <figure class="room">
+      <img src="assets/img/pacu-equipment-wall.webp" width="1600" height="1185" loading="lazy" alt="The equipment wall of a recovery bay: a patient monitor on standby, infusion pumps, a blood pressure cuff, leads and a glove dispenser.">
+      <figcaption>The equipment wall of a recovery bay. <span>Photo: Stefan Bellini, CC0.</span></figcaption>
+    </figure>
     <div>
       <h2 id="bk-h">Every question in the bank is hers.</h2>
       <p class="big">Written by Alison Durant, RN. 25 years of NSICU and PACU.</p>
@@ -141,61 +141,59 @@ window.CONFIG = {
       <p>The bank is 50 questions in four areas, so you can score yourself by area. The Starter Set is 10 more.</p>
       <p>The review follows the weighting of ABPANC's published CPAN blueprint: monitoring and intervention 35%, anesthesia 24%, physiology 18%, care considerations 14%, professional practice 9%.</p>
       <p class="honest">These are original practice questions, not actual exam items, and completing them does not guarantee a passing score. PACU Reviews is not affiliated with ABPANC or ASPAN.</p>
-      <p class="cta"><a class="btn btn-navy" href="#get">See what you actually get.</a> <a class="alt" href="about.html">More about Alison</a></p>
-    </div>
-  </div>
-</section>
-
-<section class="sample" id="sample" aria-labelledby="sm-h" data-lead hidden>
-  <div class="wrap sample-grid">
-    <div>
-      <h2 id="sm-h">Not sure yet? Get a free sample.</h2>
-      <p>A free sample from the bank, so you can see how Alison writes a question and its rationale before you decide.</p>
-    </div>
-    <div>
-      <form class="lead" data-lead-form method="post" novalidate>
-        <div class="field">
-          <label for="lead-name">Name <span>(optional)</span></label>
-          <input id="lead-name" name="name" type="text" autocomplete="given-name">
-        </div>
-        <div class="field">
-          <label for="lead-email">Email</label>
-          <input id="lead-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="lead-err">
-          <p class="err" id="lead-err" role="alert" hidden></p>
-        </div>
-        <button class="btn btn-navy" type="submit">Send me the sample</button>
-        <p class="fine">Your email is used to send the sample. Nothing else is on this form.</p>
-      </form>
-      <p class="fine" data-lead-email hidden>Prefer email? Write to <a data-email-link href="#sample"></a></p>
+      <p class="cta"><a class="btn btn-navy" href="#get" data-cta>Lock in the early rate</a> <a class="alt" href="about.html">More about Alison</a></p>
     </div>
   </div>
 </section>
 
 <section class="offer" id="get" aria-labelledby="get-h">
-  <div class="wrap grid">
-    <div>
-      <h2 id="get-h">What you actually get.</h2>
-      <div class="rule" aria-hidden="true"></div>
-      <p class="price" data-show-price hidden><span data-price></span></p>
-      <a class="btn btn-cream" data-buy hidden href="#get">Get the CPAN review</a>
-      <p><span data-delivery>Alison sells PACU Reviews herself. Licensed for your personal study.</span></p>
-      <p data-show-email hidden>Questions first? Email <a data-email href="#get" style="color:var(--cream)"></a></p>
-      <p class="trust">A nurse with 25 years of NSICU and PACU wrote every question, it is licensed for your personal study, and it is independent of ABPANC and ASPAN. It will not promise you a passing score, and nothing honest can.</p>
-    </div>
-    <div>
-      <ol class="stack">
-        <li><b>The three-hour CPAN review</b><span>Split the way the exam is weighted. It keeps stopping, so you answer her questions before anyone explains them.</span></li>
-        <li><b>The CPAN Practice Question Bank</b><span>50 original questions in four areas, each with a detailed rationale. A quick answer key and a score tracker come with it.</span></li>
-        <li><b>The Starter Set</b><span>10 more questions, with rationales.</span></li>
-      </ol>
-      <div class="who">
-        <h3>Who it's for</h3>
-        <p>PACU nurses working toward the CPAN, whose hours are in Phase I, who would rather practice choosing the first action than reread content.</p>
-        <h3>Who it isn't for</h3>
-        <p>Anyone looking for actual exam questions. ABPANC does not release them, and these are original practice questions.</p>
+  <div class="wrap">
+    <h2 id="get-h">What you actually get.</h2>
+    <div class="offer-grid">
+    <figure class="boxshot">
+      <img src="assets/img/cpan-bundle-mockup.webp" width="1400" height="1567" loading="lazy" alt="The PACU Reviews CPAN Practice Question Bank booklet, with the letters CPAN filled with photos of nurses at work and a heartbeat line across the cover. Two more booklets in the same set, in navy and teal, stand behind it.">
+    </figure>
+    <div class="offer-main">
+      <div class="panel">
+        <ol class="stack">
+          <li><b>The three-hour CPAN review</b><span>Split the way the exam is weighted. It keeps stopping, so you answer her questions before anyone explains them.</span></li>
+          <li><b>The CPAN Practice Question Bank</b><span>50 original questions in four areas, each with a detailed rationale. A quick answer key and a score tracker come with it.</span></li>
+          <li><b>The Starter Set</b><span>10 more questions, with rationales.</span></li>
+        </ol>
+        <div class="action">
+          <p class="price" data-show-price hidden><span data-price></span></p>
+          <a class="btn btn-navy" data-buy hidden href="#get">Get the CPAN review</a>
+          <div class="reserve" data-reserve hidden>
+            <h3 id="rv-h">Lock in the early rate.</h3>
+            <p class="rv-body">Nurses who lock in the early rate get a rate below the launch price, and they get it first. Leave your email and we'll send you the rate when it opens. No payment now, and no obligation.</p>
+            <form class="rv-form" data-reserve-form method="post" novalidate aria-labelledby="rv-h">
+              <div class="rv-row">
+                <div class="field">
+                  <label for="rv-name">Name <span>(optional)</span></label>
+                  <input id="rv-name" name="first_name" type="text" autocomplete="given-name">
+                </div>
+                <div class="field">
+                  <label for="rv-email">Email</label>
+                  <input id="rv-email" name="email_address" type="email" autocomplete="email" inputmode="email" required aria-describedby="rv-err">
+                  <p class="err" id="rv-err" role="alert" hidden></p>
+                </div>
+              </div>
+              <button class="btn btn-navy" type="submit">Lock in my early rate</button>
+            </form>
+            <p class="rv-priv">We'll use your email to send your early rate when it opens. Nothing else.</p>
+          </div>
+          <p class="seller"><span data-delivery>Alison sells PACU Reviews herself. Licensed for your personal study.</span></p>
+          <p data-show-email hidden>Questions first? Email <a data-email href="#get"></a></p>
+        </div>
       </div>
+      <p class="risk">A nurse with 25 years of NSICU and PACU wrote every question, it is licensed for your personal study, and it is independent of ABPANC and ASPAN. It will not promise you a passing score, and nothing honest can.</p>
+      <dl class="who">
+        <div><dt>Who it's for</dt><dd>PACU nurses working toward the CPAN, whose hours are in Phase I, who would rather practice choosing the first action than reread content.</dd></div>
+        <div><dt>Who it isn't for</dt><dd>Anyone looking for actual exam questions. ABPANC does not release them, and these are original practice questions.</dd></div>
+      </dl>
       <p class="fine">Licensed for the personal, non-commercial study use of the original purchaser. Each nurse on your unit needs their own copy.</p>
     </div>
+  </div>
   </div>
 </section>
 
@@ -208,18 +206,19 @@ window.CONFIG = {
         <details><summary>How long does it take?</summary><p>The review is three hours, once. The bank is the part that takes weeks, on purpose: a section at a time, scored by area, then back to your weakest. The Starter Set is 10 more questions.</p></details>
         <details><summary>Does it match the exam weighting?</summary><p>The three hours follow ABPANC's published CPAN blueprint: monitoring and intervention 35%, anesthesia 24%, physiology 18%, care considerations 14%, professional practice 9%. The bank's four areas are for scoring your own practice. The current ABPANC Candidate Handbook is still the official outline.</p></details>
         <details><summary>Can I use it on my phone?</summary><p>That depends on how each piece is delivered, and it is set when you order. If you want to study on a phone, check the delivery details before you pay, or ask Alison first.</p></details>
+        <details><summary>What is the early rate?</summary><p>The early rate is a rate below the launch price. If you lock it in, you get it first, by email, when the price opens. Reserving takes no payment and puts you under no obligation to buy. The questions were written by Alison, a nurse with 25 years of NSICU and PACU, and completing them does not guarantee a passing score.</p></details>
         <details><summary>What if I fail?</summary><p>There is no guarantee here. Completing the questions does not guarantee a passing score, and Alison does not promise one. What you get is practice on the kind of question the exam asks, and a clear read on your weakest area so your next study time goes there. You keep the bank to work through again.</p></details>
         <details><summary>Are these real exam questions? Is this part of ABPANC?</summary><p>No to both. Every question is an original practice question written by Alison, and none is copied from the exam or another test bank. PACU Reviews is independent and is not affiliated with, sponsored by, or endorsed by ABPANC or ASPAN.</p></details>
         <details><summary>Can I share the bank with my unit?</summary><p>The bank is licensed to the person who buys it, for personal study. Please do not copy, share, resell, or post it. Each nurse on your unit needs their own copy.</p></details>
       </div>
-      <p class="cta faq-cta"><span>That's everything. See the whole offer in one place.</span> <a class="btn btn-navy" href="#get">See what you actually get.</a></p>
+      <p class="cta faq-cta"><span>That's everything. See the whole offer in one place.</span> <a class="btn btn-navy" href="#get" data-cta>Lock in the early rate</a></p>
     </div>
   </div>
 </section>
 
 </main>
 
-<div class="mcta" aria-hidden="true"><a class="btn btn-teal" href="#get" tabindex="-1">See what you actually get.</a></div>
+<div class="mcta" aria-hidden="true"><a class="btn btn-teal" href="#get" tabindex="-1">Lock in the early rate</a></div>
 
 <footer class="foot">
   <div class="wrap">
