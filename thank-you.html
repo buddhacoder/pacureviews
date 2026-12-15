@@ -31,10 +31,10 @@
   <div class="wrap ty-grid">
     <div>
       <h1>Thank you. Your payment went through.</h1>
-      <p class="lede">Stripe is sending a receipt to the email address you used at checkout. Alison will follow up at that same address with how you get the review and the question bank.</p>
+      <p class="lede">Check your email for your private access link. We're sending it to the address you used at checkout, along with your Stripe receipt.</p>
 
       <ol class="steps">
-        <li><b>Check your email</b><p>Look for the Stripe receipt. If it hasn't arrived in a few minutes, check your spam folder.</p></li>
+        <li><b>Check your email for your private access link</b><p>It comes from hello@pacureviews.com and opens your study area. If it hasn't arrived in a few minutes, check your spam folder. <a class="resend-link" href="https://members.pacureviews.com/login">Didn't get it? Get a fresh link.</a></p></li>
         <li><b>Plan your weeks</b><p>The review is built around the CPAN blueprint, with monitoring and intervention, the largest part of the exam at 35%, getting the most time. The practice is the part you spread over weeks, not the night before.</p></li>
         <li><b>Questions?</b><p>Write to hello@pacureviews.com and we'll help.</p></li>
       </ol>
@@ -55,7 +55,7 @@
       </section>
       <section class="card side-card" aria-labelledby="sup-h">
         <h2 id="sup-h">Need help?</h2>
-        <p>If the confirmation email hasn't arrived in a few minutes, check your spam folder. For anything else, write to <a href="mailto:hello@pacureviews.com">hello@pacureviews.com</a> and we'll help.</p>
+        <p>If your access link hasn't arrived in a few minutes, check your spam folder, then <a class="resend-link" href="https://members.pacureviews.com/login">get a fresh link</a>. For anything else, write to <a href="mailto:hello@pacureviews.com">hello@pacureviews.com</a> and we'll help.</p>
       </section>
     </div>
   </div>
@@ -72,5 +72,8 @@
     </div>
   </div>
 </footer>
+<script>
+(function(){var id=new URLSearchParams(location.search).get('session_id');if(!id||!/^cs_(test|live)_[A-Za-z0-9]+$/.test(id))return;var a=document.querySelectorAll('a.resend-link');for(var i=0;i<a.length;i++)a[i].href='https://members.pacureviews.com/claim?session_id='+encodeURIComponent(id);})();
+</script>
 </body>
 </html>
