@@ -1,0 +1,1 @@
+Literata (SIL OFL 1.1, Copyright the Literata Project Authors), Atkinson Hyperlegible (SIL OFL 1.1, Copyright Braille Institute of America), IBM Plex Mono (SIL OFL 1.1, Copyright IBM Corp). Latin subsets, converted to WOFF2.
