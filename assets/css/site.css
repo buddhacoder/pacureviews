@@ -74,8 +74,8 @@ ul,ol{margin:0;padding:0}
 .hero-photos{display:grid;grid-template-columns:1fr 1fr;gap:0;background:var(--navy-d)}
 .hero-photos figure{margin:0;display:flex;flex-direction:column;min-width:0}
 .hero-photos img{width:100%;height:46vh;min-height:340px;max-height:460px;object-fit:cover}
-.hero-bed img{object-position:55% 60%}
-.hero-nurses img{object-position:28% 50%}
+.hero-bed img{object-position:50% 55%}
+.hero-nurses img{object-position:22% 35%}
 .hero-photos figcaption,.work figcaption{background:var(--navy-d);color:#E6E1D6;font-size:var(--t15);padding:10px 16px}
 .hero-photos figcaption span,.work figcaption span{font-family:var(--mono);font-weight:500;font-size:var(--t13);color:#b9b4a6;margin-left:8px}
 
@@ -251,3 +251,12 @@ ul,ol{margin:0;padding:0}
 /* long words and emails wrap instead of widening the page on small screens */
 main a,main p,main li,main dd,main b{overflow-wrap:anywhere}
 @media (min-width:901px){.mcta{display:none}}
+
+/* photo credit links inside captions */
+.hero-photos figcaption a,.bank figcaption a{color:inherit;text-underline-offset:2px}
+/* photo beside the FAQ heading */
+.faq-photo{margin:28px 0 0}
+.faq-photo img{width:100%;height:auto;border-radius:var(--r2)}
+.faq-photo figcaption{font-size:var(--t15);color:var(--text);margin-top:10px}
+.faq-photo figcaption span{display:block;font-family:var(--mono);font-weight:500;font-size:var(--t13);color:var(--text2);margin-top:2px}
+@media (max-width:900px){.faq-photo{max-width:420px}}
