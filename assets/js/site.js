@@ -125,8 +125,11 @@
   }
 
   // Repeated buttons: one action. Early rate while the form is on; the plain label otherwise.
-  var label = reserveOn ? 'Lock in the early rate' : 'See what you actually get.';
-  $('[data-cta], .mcta a').forEach(function (a) { a.textContent = label; });
+  var label = 'Lock in the early rate';
+  $('[data-cta], .mcta a').forEach(function (a) {
+    a.textContent = label;
+    if (hasCheckout) { a.href = checkout; a.rel = 'noopener'; }
+  });
 
   if (hasEmail) {
     $('[data-email]').forEach(function (a) { a.href = 'mailto:' + email; a.textContent = email; });

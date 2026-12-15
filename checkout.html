@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<script>
+/* checkoutUrl: the Stripe Payment Link for PACU Reviews. price: shown in the order summary. */
+window.CONFIG = {
+  checkoutUrl: "https://buy.stripe.com/5kQcN550V6uCafd4Rmgw000",
+  price: "$149"
+};
+</script>
+<title>Checkout | PACU Reviews</title>
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/checkout.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="PACU Reviews home">
+      <span class="brand-name">PACU Reviews</span>
+      <span class="brand-sub">CPAN review by Alison Durant, RN</span>
+    </a>
+    <nav class="nav-links" aria-label="Main"><a href="./">Back to the program page</a></nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="dhead">
+      <h1>Your order</h1>
+      <p>PACU Reviews: the three-hour CPAN review and the practice question bank, by Alison Durant, RN.</p>
+    </div>
+
+    <div class="co-grid">
+      <section class="card co-product" aria-labelledby="prod-h">
+        <img src="assets/img/cpan-bundle-mockup.webp" width="1400" height="1567" alt="The PACU Reviews CPAN Practice Question Bank booklet, with the letters CPAN filled with photos of nurses at work, and two more booklets behind it.">
+        <div>
+          <h2 id="prod-h">PACU Reviews CPAN program</h2>
+          <p class="muted">For PACU nurses working toward the CPAN.</p>
+          <ul class="co-list">
+            <li><b>The three-hour CPAN review</b><span>Split the way the exam is weighted. It keeps stopping, so you answer her questions before anyone explains them.</span></li>
+            <li><b>The CPAN Practice Question Bank</b><span>50 original questions in four areas, each with a detailed rationale. A quick answer key and a score tracker come with it.</span></li>
+            <li><b>The Starter Set</b><span>10 more questions, with rationales.</span></li>
+          </ul>
+          <p class="small muted" style="margin:16px 0 0">Licensed for your personal study. Each nurse on your unit needs their own copy.</p>
+        </div>
+      </section>
+
+      <aside class="card summary" aria-labelledby="sum-h">
+        <h2 id="sum-h">Order summary</h2>
+        <dl>
+          <div><dt>PACU Reviews CPAN program</dt><dd data-price>$149</dd></div>
+          <div class="total"><dt>Total</dt><dd data-price>$149</dd></div>
+        </dl>
+        <div class="pay">
+          <a class="btn btn-navy" data-pay href="https://buy.stripe.com/5kQcN550V6uCafd4Rmgw000" rel="noopener">Lock in the early rate</a>
+          <p data-pay-note>You will finish paying on Stripe's secure page.</p>
+          <p class="fine">Payment is handled by Stripe on its own secure page. After paying, you come back to a confirmation page on this site. Questions before you buy: hello@pacureviews.com.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="row">
+      <a class="brand" href="./"><span class="brand-name">PACU Reviews</span></a>
+      <ul><li><a href="./">Program page</a></li><li><a href="about.html#terms">Terms of use</a></li></ul>
+    </div>
+    <div class="legal">
+      <p>&copy; 2026 Alison Durant, RN. All rights reserved. PACU Reviews materials are licensed for the personal, non-commercial study use of the original purchaser.</p>
+      <p>Not affiliated with, sponsored by, or endorsed by ABPANC or ASPAN. CPAN&reg; is a registered credential of ABPANC. All questions are original practice questions, not actual exam questions, and completing them does not guarantee a passing score.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var C = window.CONFIG || {};
+  var url = String(C.checkoutUrl || '').trim();
+  var price = String(C.price || '').trim();
+  if (price) document.querySelectorAll('[data-price]').forEach(function (el) { el.textContent = price; });
+  var pay = document.querySelector('[data-pay]');
+  if (/^https:\/\/[^\s]+$/i.test(url)) {
+    pay.href = url; pay.rel = 'noopener';
+    pay.removeAttribute('aria-disabled'); pay.removeAttribute('tabindex');
+    document.querySelector('[data-pay-note]').textContent = 'You will finish paying on Stripe\'s secure page.';
+  } else {
+    pay.addEventListener('click', function (e) { e.preventDefault(); });
+  }
+})();
+</script>
+</body>
+</html>
