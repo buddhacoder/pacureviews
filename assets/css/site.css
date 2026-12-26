@@ -260,3 +260,12 @@ main a,main p,main li,main dd,main b{overflow-wrap:anywhere}
 .faq-photo figcaption{font-size:var(--t15);color:var(--text);margin-top:10px}
 .faq-photo figcaption span{display:block;font-family:var(--mono);font-weight:500;font-size:var(--t13);color:var(--text2);margin-top:2px}
 @media (max-width:900px){.faq-photo{max-width:420px}}
+
+/* sample lesson video, before the FAQ */
+.lesson-head{max-width:720px;margin:0 0 32px}
+.lesson-head p{margin:16px 0 0;font-size:var(--t20);line-height:1.5}
+.lesson-player{margin:0}
+.lesson-player video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:var(--navy-d);border:1px solid var(--navy);border-radius:var(--r2)}
+.lesson-player video:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.lesson-player figcaption{font-family:var(--mono);font-weight:500;font-size:var(--t13);color:var(--text2);margin-top:12px}
+@media (max-width:900px){.lesson-head{margin-bottom:24px}.lesson-head p{font-size:var(--t17)}}
